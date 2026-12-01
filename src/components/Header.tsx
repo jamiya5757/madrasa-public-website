@@ -12,6 +12,7 @@ interface HeaderProps {
   currentPath?: string;
   onNavigateToHome?: () => void;
   onNavigateToToday?: () => void;
+  onNavigateToStaff?: () => void;
   onNavigateToArchive?: () => void;
   onNavigateToExam?: () => void;
   onNavigateToAbout: () => void;
@@ -22,6 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
   currentPath,
   onNavigateToHome,
   onNavigateToToday,
+  onNavigateToStaff,
   onNavigateToExam,
   onNavigateToAbout,
   onNavigateToContact,
@@ -29,8 +31,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notices, setNotices] = useState<any[]>([]);
 
+  const isStaffActive = currentPath === '/staff' || currentPath === '/staff/';
   const isExamActive = currentPath === '/exams' || currentPath === '/exams/';
-  const isHomeActive = currentPath === '/' || currentPath === '' || (!isExamActive && currentPath === undefined);
+  const isHomeActive = currentPath === '/' || currentPath === '' || (!isExamActive && !isStaffActive && (currentPath === undefined || currentPath === '/'));
 
   useEffect(() => {
     async function fetchNotices() {
@@ -145,9 +148,12 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 2: Navigation Links (Desktop) */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-700">
-          <button
-            type="button"
-            onClick={onNavigateToHome || onNavigateToToday}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToHome || onNavigateToToday);
+            }}
             className={`transition-colors py-1 cursor-pointer ${
               isHomeActive
                 ? 'text-[#0B3A26] font-bold border-b-2 border-[#0B3A26]'
@@ -155,10 +161,27 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             হোম
-          </button>
-          <button
-            type="button"
-            onClick={onNavigateToExam}
+          </a>
+          <a
+            href="/staff"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToStaff);
+            }}
+            className={`transition-colors py-1 cursor-pointer ${
+              isStaffActive
+                ? 'text-[#0B3A26] font-bold border-b-2 border-[#0B3A26]'
+                : 'hover:text-[#0B3A26]'
+            }`}
+          >
+            স্টাফ
+          </a>
+          <a
+            href="/exams"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToExam);
+            }}
             className={`transition-colors py-1 cursor-pointer ${
               isExamActive
                 ? 'text-[#0B3A26] font-bold border-b-2 border-[#0B3A26]'
@@ -166,21 +189,27 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             পরীক্ষা
-          </button>
-          <button
-            type="button"
-            onClick={onNavigateToAbout}
+          </a>
+          <a
+            href="/#about"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToAbout);
+            }}
             className="hover:text-[#0B3A26] transition-colors py-1 cursor-pointer"
           >
             মাদরাসা পরিচিতি
-          </button>
-          <button
-            type="button"
-            onClick={onNavigateToContact}
+          </a>
+          <a
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToContact);
+            }}
             className="hover:text-[#0B3A26] transition-colors py-1 cursor-pointer"
           >
             যোগাযোগ
-          </button>
+          </a>
         </nav>
 
         {/* Zone 3: Mobile Menu Toggle */}
@@ -200,9 +229,12 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-stone-200/90 bg-[#FAF8F2] px-4 py-4 space-y-2.5 animate-in fade-in duration-200 shadow-lg">
-          <button
-            type="button"
-            onClick={() => handleNav(onNavigateToHome || onNavigateToToday)}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToHome || onNavigateToToday);
+            }}
             className={`w-full text-left py-3 px-3.5 rounded-lg text-sm flex items-center justify-between min-h-[46px] ${
               isHomeActive
                 ? 'font-bold text-[#073D28] bg-emerald-50 border border-emerald-900/10'
@@ -211,11 +243,30 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span>হোম</span>
             <ChevronRight className={`w-4 h-4 ${isHomeActive ? 'text-emerald-700' : 'text-stone-400'}`} />
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => handleNav(onNavigateToExam)}
+          <a
+            href="/staff"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToStaff);
+            }}
+            className={`w-full text-left py-3 px-3.5 rounded-lg text-sm flex items-center justify-between min-h-[46px] ${
+              isStaffActive
+                ? 'font-bold text-[#073D28] bg-emerald-50 border border-emerald-900/10'
+                : 'font-medium text-stone-800 hover:bg-stone-100'
+            }`}
+          >
+            <span>স্টাফ</span>
+            <ChevronRight className={`w-4 h-4 ${isStaffActive ? 'text-emerald-700' : 'text-stone-400'}`} />
+          </a>
+
+          <a
+            href="/exams"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToExam);
+            }}
             className={`w-full text-left py-3 px-3.5 rounded-lg text-sm flex items-center justify-between min-h-[46px] ${
               isExamActive
                 ? 'font-bold text-[#073D28] bg-emerald-50 border border-emerald-900/10'
@@ -224,25 +275,31 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span>পরীক্ষা</span>
             <ChevronRight className={`w-4 h-4 ${isExamActive ? 'text-emerald-700' : 'text-stone-400'}`} />
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => handleNav(onNavigateToAbout)}
+          <a
+            href="/#about"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToAbout);
+            }}
             className="w-full text-left py-3 px-3.5 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100 min-h-[46px] flex items-center justify-between"
           >
             <span>মাদরাসা পরিচিতি</span>
             <ChevronRight className="w-4 h-4 text-stone-400" />
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => handleNav(onNavigateToContact)}
+          <a
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToContact);
+            }}
             className="w-full text-left py-3 px-3.5 rounded-lg text-sm font-medium text-stone-800 hover:bg-stone-100 min-h-[46px] flex items-center justify-between"
           >
             <span>যোগাযোগ</span>
             <ChevronRight className="w-4 h-4 text-stone-400" />
-          </button>
+          </a>
 
           <div className="pt-3 border-t border-stone-200">
             <a

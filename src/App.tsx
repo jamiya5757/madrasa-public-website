@@ -9,6 +9,7 @@ import { TodaysLessonCard, Department } from './components/TodaysLessonCard';
 import { MadrasaInfo } from './components/MadrasaInfo';
 import { ContactSection } from './components/ContactSection';
 import { ExamsPage } from './components/ExamsPage';
+import { StaffPage } from './components/StaffPage';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { lessonService } from './services/lessonService';
@@ -66,7 +67,13 @@ export default function App() {
   };
 
   const navigateTo = (path: string, sectionId?: string) => {
-    const normalizedPath = path === '/exams' || path === '/exams/' ? '/exams' : '/';
+    let normalizedPath = '/';
+    if (path === '/exams' || path === '/exams/') {
+      normalizedPath = '/exams';
+    } else if (path === '/staff' || path === '/staff/') {
+      normalizedPath = '/staff';
+    }
+
     if (window.location.pathname !== normalizedPath) {
       window.history.pushState({}, '', normalizedPath);
       setCurrentPath(normalizedPath);
@@ -89,6 +96,7 @@ export default function App() {
   };
 
   const isExamsRoute = currentPath === '/exams' || currentPath === '/exams/';
+  const isStaffRoute = currentPath === '/staff' || currentPath === '/staff/';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F2] text-stone-900 selection:bg-emerald-100 selection:text-emerald-950 font-sans">
@@ -97,6 +105,7 @@ export default function App() {
         currentPath={currentPath}
         onNavigateToHome={() => navigateTo('/')}
         onNavigateToToday={() => navigateTo('/', 'today')}
+        onNavigateToStaff={() => navigateTo('/staff')}
         onNavigateToArchive={() => navigateTo('/', 'today')}
         onNavigateToExam={() => navigateTo('/exams')}
         onNavigateToAbout={() => navigateTo('/', 'about')}
@@ -105,8 +114,10 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-4 sm:pb-6 space-y-6 sm:space-y-8">
-        <div key={isExamsRoute ? 'exams' : 'home'} className="animate-page-transition space-y-6 sm:space-y-8">
-          {isExamsRoute ? (
+        <div key={isStaffRoute ? 'staff' : isExamsRoute ? 'exams' : 'home'} className="animate-page-transition space-y-6 sm:space-y-8">
+          {isStaffRoute ? (
+            <StaffPage />
+          ) : isExamsRoute ? (
             <ExamsPage />
           ) : loading ? (
             <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 text-stone-600">
@@ -143,6 +154,7 @@ export default function App() {
       {/* Footer */}
       <Footer
         onNavigateToToday={() => navigateTo('/', 'today')}
+        onNavigateToStaff={() => navigateTo('/staff')}
         onNavigateToArchive={() => navigateTo('/', 'today')}
         onNavigateToAbout={() => navigateTo('/', 'about')}
         onNavigateToContact={() => navigateTo('/', 'contact')}
