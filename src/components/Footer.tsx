@@ -10,6 +10,7 @@ import { Phone, MapPin, Clock, BookOpen } from 'lucide-react';
 interface FooterProps {
   onNavigateToToday: () => void;
   onNavigateToStaff?: () => void;
+  onNavigateToAttendance?: () => void;
   onNavigateToArchive: () => void;
   onNavigateToAbout: () => void;
   onNavigateToContact: () => void;
@@ -18,6 +19,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({
   onNavigateToToday,
   onNavigateToStaff,
+  onNavigateToAttendance,
   onNavigateToArchive,
   onNavigateToAbout,
   onNavigateToContact,
@@ -82,6 +84,17 @@ export const Footer: React.FC<FooterProps> = ({
                     className="text-stone-600 hover:text-[#073D28] transition-colors py-0.5 text-left cursor-pointer"
                   >
                     শিক্ষক ও স্টাফ ডিরেক্টরি
+                  </button>
+                </li>
+              )}
+              {onNavigateToAttendance && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onNavigateToAttendance}
+                    className="text-stone-600 hover:text-[#073D28] transition-colors py-0.5 text-left cursor-pointer"
+                  >
+                    হাজিরা (লাইভ গেট পাস)
                   </button>
                 </li>
               )}

@@ -13,6 +13,7 @@ interface HeaderProps {
   onNavigateToHome?: () => void;
   onNavigateToToday?: () => void;
   onNavigateToStaff?: () => void;
+  onNavigateToAttendance?: () => void;
   onNavigateToArchive?: () => void;
   onNavigateToExam?: () => void;
   onNavigateToAbout: () => void;
@@ -24,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateToHome,
   onNavigateToToday,
   onNavigateToStaff,
+  onNavigateToAttendance,
   onNavigateToExam,
   onNavigateToAbout,
   onNavigateToContact,
@@ -32,8 +34,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [notices, setNotices] = useState<any[]>([]);
 
   const isStaffActive = currentPath === '/staff' || currentPath === '/staff/';
+  const isAttendanceActive = currentPath === '/attendance' || currentPath === '/attendance/' || currentPath === '/hajira' || currentPath === '/hajira/';
   const isExamActive = currentPath === '/exams' || currentPath === '/exams/';
-  const isHomeActive = currentPath === '/' || currentPath === '' || (!isExamActive && !isStaffActive && (currentPath === undefined || currentPath === '/'));
+  const isHomeActive = currentPath === '/' || currentPath === '' || (!isExamActive && !isStaffActive && !isAttendanceActive && (currentPath === undefined || currentPath === '/'));
 
   useEffect(() => {
     async function fetchNotices() {
@@ -177,6 +180,20 @@ export const Header: React.FC<HeaderProps> = ({
             স্টাফ
           </a>
           <a
+            href="/attendance"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToAttendance);
+            }}
+            className={`transition-colors py-1 cursor-pointer ${
+              isAttendanceActive
+                ? 'text-[#0B3A26] font-bold border-b-2 border-[#0B3A26]'
+                : 'hover:text-[#0B3A26]'
+            }`}
+          >
+            হাজিরা
+          </a>
+          <a
             href="/exams"
             onClick={(e) => {
               e.preventDefault();
@@ -259,6 +276,22 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span>স্টাফ</span>
             <ChevronRight className={`w-4 h-4 ${isStaffActive ? 'text-emerald-700' : 'text-stone-400'}`} />
+          </a>
+
+          <a
+            href="/attendance"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav(onNavigateToAttendance);
+            }}
+            className={`w-full text-left py-3 px-3.5 rounded-lg text-sm flex items-center justify-between min-h-[46px] ${
+              isAttendanceActive
+                ? 'font-bold text-[#073D28] bg-emerald-50 border border-emerald-900/10'
+                : 'font-medium text-stone-800 hover:bg-stone-100'
+            }`}
+          >
+            <span>হাজিরা</span>
+            <ChevronRight className={`w-4 h-4 ${isAttendanceActive ? 'text-emerald-700' : 'text-stone-400'}`} />
           </a>
 
           <a
